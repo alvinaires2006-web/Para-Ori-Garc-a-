@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<style>
+:root{
+  --letter-love: 100vh;
+  --letter: #ffe6f0;
+}
+
+body{
+  margin:0;
+  background: linear-gradient(135deg, #ff0066, #99004d);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: "Te Amo", cursive;
+}
+
+.San_Valentin {
+  position: absolute;
+  width: 90%;
+  font-size: 2rem;
+  height: var(--letter-love);
+  transform: translateX(-50%);
+  background: var(--letter);
+  border-radius: 20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  box-shadow: 0 0 30px rgba(0,0,0,0.3);
+}
+
+.tree {
+  position: relative;
+  width: 200px;
+  height: 250px;
+}
+
+.trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  height: 120px;
+  background: #5c3317;
+  transform: translateX(-50%);
+}
+
+.heart {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: red;
+  transform: rotate(45deg);
+  animation: float 4s infinite ease-in-out;
+}
+
+.heart::before,
+.heart::after{
+  content:'';
+  position:absolute;
+  width:15px;
+  height:15px;
+  background:red;
+  border-radius:50%;
+}
+
+.heart::before{
+  top:-7px;
+  left:0;
+}
+
+.heart::after{
+  left:-7px;
+  top:0;
+}
+
+@keyframes float{
+  0%{ transform: rotate(45deg) translateY(0); opacity:1;}
+  50%{ transform: rotate(45deg) translateY(-10px); }
+  100%{ transform: rotate(45deg) translateY(0); opacity:1;}
+}
+
+.message{
+  margin-top:20px;
+  font-size:1.5rem;
+  color:#99004d;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="San_Valentin">
+  <div class="tree">
+    <div class="trunk"></div>
+
+    <!-- Corazones -->
+    <div class="heart" style="top:20px; left:60px;"></div>
+    <div class="heart" style="top:40px; left:90px;"></div>
+    <div class="heart" style="top:30px; left:30px;"></div>
+    <div class="heart" style="top:60px; left:120px;"></div>
+    <div class="heart" style="top:70px; left:50px;"></div>
+  </div>
+
+  <div class="message">
+    Te Amo ❤️<br>
+    Feliz San Valentín
+  </div>
+</div>
+
+</body>
+</html>
